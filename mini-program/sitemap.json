@@ -1,0 +1,9 @@
+{
+  "desc": "柏艺纺织小程序 sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

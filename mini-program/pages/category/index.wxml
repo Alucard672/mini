@@ -1,0 +1,19 @@
+<view class="category-page">
+  <view class="sidebar">
+    <block wx:for="{{categories}}" wx:key="id">
+      <view class="sidebar__item {{activeCategoryId === item.id ? 'sidebar__item--active' : ''}}" data-id="{{item.id}}" bindtap="switchCategory">
+        {{item.name}}
+      </view>
+    </block>
+  </view>
+
+  <scroll-view class="content" scroll-y>
+    <view class="product-grid">
+      <block wx:for="{{products}}" wx:key="id">
+        <view class="product-grid__item">
+          <product-card product="{{item}}"></product-card>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,35 @@
+page {
+  background: #f8f5f2;
+  color: #3b312d;
+  font-size: 28rpx;
+}
+
+.page-shell {
+  padding: 24rpx;
+  /* 自定义 tabBar 是 fixed，需为 tab 页底部留出空间（tabBar 100rpx + 安全区） */
+  padding-bottom: calc(124rpx + env(safe-area-inset-bottom));
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title__main {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.section-title__sub {
+  color: #8a7d74;
+  font-size: 24rpx;
+}
+
+.panel {
+  background: #fffdfb;
+  border-radius: 8rpx;
+  padding: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(79, 58, 43, 0.06);
+}

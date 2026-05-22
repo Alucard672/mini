@@ -1,0 +1,55 @@
+<view class="page-shell">
+  <view class="brand-hero">
+    <view class="brand-hero__label">ABOUT</view>
+    <view class="brand-hero__name">{{companyName}}</view>
+    <view class="brand-hero__intro">{{intro}}</view>
+  </view>
+
+  <view class="panel values-panel">
+    <view class="section-title">
+      <text class="section-title__main">我们的服务</text>
+    </view>
+    <block wx:for="{{values}}" wx:key="*this">
+      <view class="value-item">{{index + 1}}. {{item}}</view>
+    </block>
+  </view>
+
+  <!-- 非店主：展示申请访问的表单（提交后管理员可在访客列表看到） -->
+  <view wx:if="{{role !== 'owner'}}" class="panel">
+    <view class="section-title">
+      <text class="section-title__main">申请查看全部款式</text>
+    </view>
+    <view style="color:#888;font-size:26rpx;line-height:1.6;margin-bottom:20rpx;">
+      提交头像+昵称，方便店家识别您。审核通过后即可查看所有款式。
+    </view>
+    <view style="display:flex;align-items:center;gap:20rpx;margin-bottom:16rpx;">
+      <button
+        class="avatar-btn"
+        open-type="chooseAvatar"
+        bindchooseavatar="onChooseAvatar"
+        style="padding:0;background:transparent;border:none;width:128rpx;height:128rpx;"
+      >
+        <image wx:if="{{myAvatar}}" src="{{myAvatar}}" style="width:128rpx;height:128rpx;border-radius:50%;display:block;" />
+        <view wx:else style="width:128rpx;height:128rpx;border-radius:50%;background:#f0e8e0;display:flex;align-items:center;justify-content:center;color:#b07243;font-size:24rpx;">
+          点击上传
+        </view>
+      </button>
+      <input
+        type="nickname"
+        placeholder="点击输入昵称"
+        value="{{myNickname}}"
+        bindinput="onNicknameInput"
+        style="flex:1;background:#f8f5f2;padding:20rpx;border-radius:8rpx;font-size:28rpx;"
+      />
+    </view>
+    <button
+      class="submit-btn"
+      bindtap="saveProfile"
+      loading="{{saving}}"
+      disabled="{{saving}}"
+      style="background:#b07243;color:#fff;border-radius:8rpx;font-size:28rpx;"
+    >提交申请</button>
+  </view>
+
+
+</view>

@@ -1,0 +1,243 @@
+.manage-page {
+  min-height: 100vh;
+  background: #f8f5f2;
+}
+
+.manage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  background: #fffaf6;
+  border-bottom: 1rpx solid #f0e8e0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.back-btn {
+  color: #b07243;
+  font-size: 28rpx;
+  width: 100rpx;
+}
+.header-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+.storage-btn {
+  font-size: 24rpx;
+  color: #b07243;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid #b07243;
+  border-radius: 6rpx;
+  width: auto;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #f0e8e0;
+  position: sticky;
+  top: 100rpx;
+  z-index: 9;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+}
+.tab-item.active {
+  color: #b07243;
+  font-weight: 600;
+  border-bottom: 4rpx solid #b07243;
+}
+
+.tab-content {
+  padding: 20rpx 24rpx;
+}
+
+.toolbar {
+  margin-bottom: 16rpx;
+}
+.add-btn {
+  padding: 20rpx 0;
+  background: #b07243;
+  color: #fff;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+}
+
+.product-row {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.04);
+}
+.product-thumb {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  background: #f5f5f5;
+  flex-shrink: 0;
+}
+.product-info {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+.product-title {
+  font-size: 28rpx;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8rpx;
+}
+.product-meta {
+  display: flex;
+  gap: 8rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+.tag-public { background: #e0f2f1; color: #2e7d32; }
+.tag-private { background: #fff3e0; color: #ef6c00; }
+.tag-on { background: #e8f5e9; color: #2e7d32; }
+.tag-off { background: #fafafa; color: #999; }
+
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+.act-btn {
+  padding: 10rpx 20rpx;
+  background: #b07243;
+  color: #fff;
+  border-radius: 6rpx;
+  font-size: 24rpx;
+  text-align: center;
+  min-width: 100rpx;
+}
+.act-btn.danger {
+  background: #eee;
+  color: #333;
+}
+
+.add-btn.disabled { opacity: 0.6; }
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: #fff;
+  padding: 16rpx;
+  border-radius: 10rpx;
+  margin-bottom: 12rpx;
+}
+.cat-input {
+  flex: 1;
+  background: #f8f5f2;
+  border-radius: 8rpx;
+  padding: 14rpx 16rpx;
+  font-size: 26rpx;
+}
+.cat-del {
+  color: #d32f2f;
+  padding: 12rpx 18rpx;
+  font-size: 26rpx;
+}
+
+.banner-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+.banner-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+.banner-idx {
+  background: #b07243;
+  color: #fff;
+  padding: 4rpx 14rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+}
+.banner-move {
+  display: flex;
+  gap: 8rpx;
+  flex: 1;
+}
+.move-btn {
+  background: #eee;
+  color: #333;
+  padding: 6rpx 18rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+.banner-del {
+  color: #d32f2f;
+  padding: 6rpx 18rpx;
+  font-size: 24rpx;
+  border: 1rpx solid #f0e8e0;
+  border-radius: 4rpx;
+}
+
+.banner-img-wrap {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.banner-img { width: 100%; height: 100%; display: block; }
+.banner-placeholder { color: #999; font-size: 26rpx; }
+
+.banner-card .cat-input { margin-top: 12rpx; }
+
+.field-card {
+  background: #fff;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+.field-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+.text-area {
+  width: 100%;
+  min-height: 160rpx;
+  background: #f8f5f2;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}

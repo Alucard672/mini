@@ -1,0 +1,72 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: #fffdfb;
+  border-radius: 8rpx;
+  margin-bottom: 0;
+  box-shadow: 0 10rpx 20rpx rgba(78, 55, 38, 0.05);
+}
+
+.card__image-wrap {
+  position: relative;
+  width: 100%;
+  height: 280rpx;
+}
+
+.card__image {
+  width: 100%;
+  height: 280rpx;
+}
+
+.card__overlay-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10rpx 12rpx 32rpx;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.48), transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.card__code-overlay {
+  color: rgba(255,255,255,0.85);
+  font-size: 18rpx;
+}
+
+.card__title-overlay {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.card__body {
+  padding: 14rpx 16rpx 16rpx;
+}
+
+
+.card__spec {
+  color: #8b7b6f;
+  font-size: 18rpx;
+  margin-bottom: 10rpx;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.card__tag {
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+  background: #f4ede7;
+  color: #8c5d38;
+  font-size: 18rpx;
+}
+

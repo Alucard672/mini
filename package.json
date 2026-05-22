@@ -1,0 +1,9 @@
+{
+  "name": "textile-mini-program",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat mini program and admin web for textile catalog management.",
+  "scripts": {
+    "lint:data": "node scripts/validate-data.js"
+  }
+}

@@ -1,0 +1,28 @@
+<view class="sort-page">
+  <view class="sort-header">
+    <view class="header-title">长按图片拖动，其他图自动让位</view>
+    <view class="header-sub">共 {{images.length}} 张</view>
+  </view>
+
+  <view class="sort-grid-abs" style="top:{{gridTop}}px;left:{{gridLeft}}px;">
+    <view
+      wx:for="{{tiles}}"
+      wx:key="imgIdx"
+      class="sort-cell {{item.isDragging ? 'dragging' : ''}}"
+      style="width:{{cellPx}}px;height:{{cellPx}}px;transform:translate({{item.x}}px, {{item.y}}px);"
+      data-imgidx="{{item.imgIdx}}"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+    >
+      <image src="{{item.image}}" mode="aspectFill" class="sort-img" />
+      <view class="sort-order">{{item.orderLabel}}</view>
+    </view>
+  </view>
+
+  <view class="sort-footer">
+    <view class="footer-btn cancel" bindtap="cancel">取消</view>
+    <view class="footer-btn confirm" bindtap="confirm">确认</view>
+  </view>
+</view>

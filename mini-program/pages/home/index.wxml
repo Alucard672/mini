@@ -1,0 +1,106 @@
+<view class="page-shell home-page">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="search-icon-wrap">
+        <view class="search-icon-circle"></view>
+        <view class="search-icon-handle"></view>
+      </view>
+      <input
+        class="search-input"
+        placeholder="搜索款号、名称、色系、类别…"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <view wx:if="{{keyword}}" class="search-clear" bindtap="clearSearch">
+        <text class="search-clear-text">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <block wx:if="{{showSearch}}">
+    <view class="search-status">
+      <text wx:if="{{searching}}" class="search-status__text">搜索中…</text>
+      <block wx:elif="{{searchResults.length}}">
+        <text class="search-status__text">找到 <text class="search-status__count">{{searchResults.length}}</text> 款</text>
+      </block>
+      <text wx:else class="search-status__text">未找到「{{keyword}}」相关款式</text>
+    </view>
+    <view class="product-grid">
+      <block wx:for="{{searchResults}}" wx:key="id">
+        <view class="product-grid__item">
+          <product-card product="{{item}}"></product-card>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <!-- 骨架屏：数据加载中 -->
+  <block wx:elif="{{loading}}">
+    <view class="sk-banner sk-shine"></view>
+    <view class="sk-section-title">
+      <view class="sk-line sk-shine" style="width:160rpx;height:36rpx;"></view>
+    </view>
+    <view class="sk-grid">
+      <view wx:for="{{[0,1,2,3]}}" wx:key="*this" class="sk-tile sk-shine"></view>
+    </view>
+    <view class="sk-section-title">
+      <view class="sk-line sk-shine" style="width:140rpx;height:36rpx;"></view>
+    </view>
+    <view wx:for="{{[0,1,2]}}" wx:key="*this" class="sk-card">
+      <view class="sk-card__img sk-shine"></view>
+      <view class="sk-card__body">
+        <view class="sk-line sk-shine" style="width:70%;height:28rpx;margin-bottom:16rpx;"></view>
+        <view class="sk-line sk-shine" style="width:90%;height:24rpx;margin-bottom:12rpx;"></view>
+        <view class="sk-line sk-shine" style="width:55%;height:24rpx;"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 首页正常内容 -->
+  <block wx:else>
+    <swiper class="hero-swiper" autoplay circular indicator-dots interval="3500" indicator-active-color="#ffffff">
+      <block wx:for="{{banners}}" wx:key="id">
+        <swiper-item>
+          <view class="hero-card">
+            <image class="hero-card__image" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="hero-card__overlay">
+              <text class="hero-card__title">{{item.title}}</text>
+              <text class="hero-card__subtitle">{{item.subtitle}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <view class="section-title">
+      <text class="section-title__main">毛纱品种分类</text>
+      <text class="section-title__sub"></text>
+    </view>
+    <view class="category-grid">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view class="category-tile" data-id="{{item.id}}" bindtap="goCategory">
+          <text class="category-tile__icon">{{item.icon}}</text>
+          <text class="category-tile__name">{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-title">
+      <text class="section-title__main">新品上架</text>
+      <text class="section-title__sub"></text>
+    </view>
+    <view class="product-grid">
+      <block wx:for="{{newProducts}}" wx:key="id">
+        <view class="product-grid__item">
+          <product-card product="{{item}}"></product-card>
+        </view>
+      </block>
+    </view>
+  </block>
+
+</view>

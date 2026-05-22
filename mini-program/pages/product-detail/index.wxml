@@ -1,0 +1,95 @@
+<wxs module="util">
+var joinArr = function(arr, sep) {
+  if (!arr || !arr.length) return '';
+  var result = '';
+  for (var i = 0; i < arr.length; i++) {
+    if (i > 0) result += sep;
+    result += arr[i];
+  }
+  return result;
+};
+module.exports = { joinArr: joinArr };
+</wxs>
+
+<view wx:if="{{forbidden}}" class="forbidden-page">
+  <view class="forbidden-icon">🔒</view>
+  <view class="forbidden-title">这款暂不对您开放</view>
+  <view class="forbidden-desc">该款式仅对授权访客展示。如需查看，请联系店家或在"关于"页申请访问权限。</view>
+  <view class="forbidden-btn" bindtap="goHome">返回首页</view>
+</view>
+
+<view class="detail-page" wx:if="{{product && !forbidden}}">
+
+  <!-- 图片轮播 -->
+  <view class="gallery">
+    <swiper
+      class="gallery__swiper"
+      circular
+      bindchange="onImgChange"
+    >
+      <block wx:for="{{product.images}}" wx:key="*this">
+        <swiper-item>
+          <image
+            class="gallery__img"
+            src="{{item}}"
+            mode="aspectFill"
+            data-index="{{index}}"
+            bindtap="previewImg"
+          />
+        </swiper-item>
+      </block>
+    </swiper>
+    <view class="gallery__dots" wx:if="{{product.images.length > 1}}">
+      <block wx:for="{{product.images}}" wx:key="*this">
+        <view class="gallery__dot {{index === currentImg ? 'gallery__dot--active' : ''}}"></view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="info-card">
+    <view class="info-header">
+      <text class="info-code">{{product.code}}</text>
+      <text class="info-spec">{{product.specs}}</text>
+    </view>
+    <view class="info-title">{{product.title}}</view>
+
+    <!-- 颜色 -->
+    <view class="info-row" wx:if="{{product.colors && product.colors.length}}">
+      <text class="info-label">色系</text>
+      <text class="info-colors-text">{{util.joinArr(product.colors, ' / ')}}</text>
+    </view>
+
+    <!-- 关键词 -->
+    <view class="info-row" wx:if="{{product.keywords && product.keywords.length}}">
+      <text class="info-label">标签</text>
+      <view class="tag-list">
+        <text wx:for="{{product.keywords}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 描述（支持富文本） -->
+    <view class="info-desc" wx:if="{{product.description}}">
+      <view class="info-desc__header">
+        <text class="info-label">详情</text>
+        <view class="copy-btn" bindtap="copyDesc">复制全文</view>
+      </view>
+      <rich-text nodes="{{product.description}}" class="desc-text"></rich-text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="action-btn action-btn--tab" data-type="size" bindtap="goDoc">
+      <text class="action-btn__label">尺寸表</text>
+    </view>
+    <view class="action-btn action-btn--tab" data-type="report" bindtap="goDoc">
+      <text class="action-btn__label">检测报告</text>
+    </view>
+    <view class="action-btn action-btn--save" bindtap="saveAllImages">
+      <text class="action-btn__icon">↓</text>
+      <text class="action-btn__label">下载全部</text>
+    </view>
+  </view>
+
+</view>

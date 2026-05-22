@@ -1,0 +1,130 @@
+<view class="manage-page">
+  <!-- 顶部栏 -->
+  <view class="manage-header">
+    <view class="back-btn" bindtap="goBack">← 返回</view>
+    <view class="header-title">维护后台</view>
+    <view class="storage-btn" bindtap="copyStorageLink">存储用量</view>
+  </view>
+
+  <!-- Tabs -->
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >{{item.text}}</view>
+  </view>
+
+  <!-- 产品 -->
+  <view wx:if="{{activeTab === 'products'}}" class="tab-content">
+    <view class="toolbar">
+      <view class="add-btn" bindtap="addProduct">+ 新增产品</view>
+    </view>
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view wx:elif="{{!products.length}}" class="empty">暂无产品</view>
+    <view wx:for="{{products}}" wx:key="_id" class="product-row">
+      <image class="product-thumb" src="{{item.image}}" mode="aspectFill" data-id="{{item._id}}" bindtap="editProduct" />
+      <view class="product-info" data-id="{{item._id}}" bindtap="editProduct">
+        <view class="product-title">{{item.code}} · {{item.title}}</view>
+        <view class="product-meta">
+          <text class="tag {{item.isPublic === false ? 'tag-private' : 'tag-public'}}">
+            {{item.isPublic === false ? '私有' : '公开'}}
+          </text>
+          <text class="tag {{item.isOffShelf ? 'tag-off' : 'tag-on'}}">
+            {{item.isOffShelf ? '已下架' : '上架中'}}
+          </text>
+        </view>
+      </view>
+      <view class="product-actions">
+        <view class="act-btn" catchtap="togglePublic" data-id="{{item._id}}" data-pub="{{item.isPublic !== false}}">
+          {{item.isPublic !== false ? '设私有' : '设公开'}}
+        </view>
+        <view class="act-btn danger" catchtap="toggleShelf" data-id="{{item._id}}" data-off="{{item.isOffShelf}}">
+          {{item.isOffShelf ? '上架' : '下架'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 访客列表 -->
+  <view wx:elif="{{activeTab === 'visitors'}}" class="tab-content">
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view wx:elif="{{!visitors.length}}" class="empty">暂无访客</view>
+    <view wx:for="{{visitors}}" wx:key="_id" class="product-row">
+      <image wx:if="{{item.avatar}}" class="product-thumb" src="{{item.avatar}}" mode="aspectFill" />
+      <view wx:else class="product-thumb" style="display:flex;align-items:center;justify-content:center;color:#999;">?</view>
+      <view class="product-info">
+        <view class="product-title">{{item.nickname || '未提交昵称'}}</view>
+        <view class="product-meta">
+          <text wx:if="{{item.status === 'approved'}}" class="tag tag-public">已授权</text>
+          <text wx:elif="{{item.status === 'rejected'}}" class="tag tag-private">已拒绝</text>
+          <text wx:else class="tag tag-off">待审核</text>
+          <text class="tag tag-on">访问 {{item.visits || 1}} 次</text>
+        </view>
+      </view>
+      <view class="product-actions">
+        <view wx:if="{{item.status !== 'approved'}}" class="act-btn" catchtap="approveVisitor" data-openid="{{item._id}}">通过</view>
+        <view wx:if="{{item.status !== 'rejected'}}" class="act-btn danger" catchtap="rejectVisitor" data-openid="{{item._id}}">拒绝</view>
+        <view wx:if="{{item.status !== 'pending'}}" class="act-btn danger" catchtap="resetVisitor" data-openid="{{item._id}}">撤回</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view wx:elif="{{activeTab === 'banners'}}" class="tab-content">
+    <view class="toolbar" style="display:flex;gap:12rpx;">
+      <view class="add-btn" style="flex:1;" bindtap="addBanner">+ 新增轮播图</view>
+      <view class="add-btn {{bannersSaving ? 'disabled' : ''}}" style="flex:1;background:#2e7d32;" bindtap="saveBanners">{{bannersSaving ? '保存中…' : '保存'}}</view>
+    </view>
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view wx:elif="{{!banners.length}}" class="empty">暂无轮播图，点"新增"添加</view>
+    <view wx:for="{{banners}}" wx:key="index" class="banner-card">
+      <view class="banner-head">
+        <text class="banner-idx">{{index + 1}}</text>
+        <view class="banner-move">
+          <view wx:if="{{index > 0}}" class="move-btn" data-index="{{index}}" bindtap="moveBannerUp">↑</view>
+          <view wx:if="{{index < banners.length - 1}}" class="move-btn" data-index="{{index}}" bindtap="moveBannerDown">↓</view>
+        </view>
+        <view class="banner-del" data-index="{{index}}" bindtap="removeBanner">删</view>
+      </view>
+      <view class="banner-img-wrap" data-index="{{index}}" bindtap="pickBannerImage">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="banner-img" />
+        <view wx:else class="banner-placeholder">点击上传图片</view>
+      </view>
+      <input class="cat-input" placeholder="标题（可留空）" value="{{item.title}}" data-index="{{index}}" data-field="title" bindinput="onBannerInput" />
+      <input class="cat-input" placeholder="副标题（可留空）" value="{{item.subtitle}}" data-index="{{index}}" data-field="subtitle" bindinput="onBannerInput" />
+    </view>
+  </view>
+  <view wx:elif="{{activeTab === 'categories'}}" class="tab-content">
+    <view class="toolbar" style="display:flex;gap:12rpx;">
+      <view class="add-btn" style="flex:1;" bindtap="addCategory">+ 新增分类</view>
+      <view class="add-btn {{categoriesSaving ? 'disabled' : ''}}" style="flex:1;background:#2e7d32;" bindtap="saveCategories">{{categoriesSaving ? '保存中…' : '保存'}}</view>
+    </view>
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view wx:for="{{categories}}" wx:key="index" class="cat-row">
+      <input class="cat-input" placeholder="ID（英文，如 new-arrival）" value="{{item.id}}" data-index="{{index}}" data-field="id" bindinput="onCategoryInput" />
+      <input class="cat-input" placeholder="中文名称" value="{{item.name}}" data-index="{{index}}" data-field="name" bindinput="onCategoryInput" />
+      <view class="cat-del" data-index="{{index}}" bindtap="removeCategory">删</view>
+    </view>
+  </view>
+  <view wx:elif="{{activeTab === 'about'}}" class="tab-content">
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view wx:else>
+      <view class="field-card">
+        <view class="field-label">公司名称</view>
+        <input class="cat-input" placeholder="请输入公司名称" value="{{about.companyName}}" data-field="companyName" bindinput="onAboutInput" />
+      </view>
+      <view class="field-card">
+        <view class="field-label">公司简介</view>
+        <textarea class="text-area" placeholder="请输入公司简介" value="{{about.intro}}" data-field="intro" bindinput="onAboutInput" auto-height />
+      </view>
+      <view class="field-card">
+        <view class="field-label">服务亮点（每行一条）</view>
+        <textarea class="text-area" placeholder="专注品质，精选原料&#10;多年经验，稳定交期" value="{{about.valuesText}}" data-field="valuesText" bindinput="onAboutInput" auto-height />
+      </view>
+      <view class="add-btn {{aboutSaving ? 'disabled' : ''}}" style="background:#2e7d32;margin-top:16rpx;" bindtap="saveAbout">{{aboutSaving ? '保存中…' : '保存'}}</view>
+    </view>
+  </view>
+</view>

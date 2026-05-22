@@ -1,0 +1,58 @@
+.category-page {
+  display: flex;
+  /* 自定义 tabBar 固定在底部，留出空间 */
+  height: calc(100vh - 100rpx - env(safe-area-inset-bottom));
+}
+
+page {
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 188rpx;
+  background: #f2ece6;
+  padding: 20rpx 0;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar__item {
+  padding: 24rpx 18rpx;
+  color: #6a5a51;
+  font-size: 26rpx;
+  border-left: 6rpx solid transparent;
+}
+
+.sidebar__item--active {
+  background: #fffdfb;
+  color: #a06336;
+  font-weight: 700;
+  border-left-color: #a06336;
+}
+
+.content {
+  flex: 1;
+  padding: 16rpx;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.product-grid__item {
+  width: 50%;
+  padding: 8rpx;
+  box-sizing: border-box;
+}
+
+.tip {
+  margin-bottom: 20rpx;
+  color: #8a6847;
+  font-size: 24rpx;
+  line-height: 1.6;
+}

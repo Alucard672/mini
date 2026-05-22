@@ -1,0 +1,31 @@
+<view class="page-shell ranking-page">
+  <view class="section-title">
+    <text class="section-title__main">主推榜单</text>
+    <text class="section-title__sub"></text>
+  </view>
+
+  <block wx:for="{{ranking}}" wx:key="id">
+    <view class="rank-block">
+      <view class="rank-block__meta">
+        <text class="rank-block__index">0{{item.rank}}</text>
+        <view>
+          <view class="rank-block__title">{{item.title}}</view>
+          <view class="rank-block__subtitle">{{item.subtitle}}</view>
+        </view>
+      </view>
+
+      <view class="rank-block__products">
+        <block wx:for="{{item.products}}" wx:for-item="productId" wx:key="*this">
+          <view class="rank-item">
+            <image class="rank-item__image" src="{{productsById[productId].image}}" mode="aspectFill"></image>
+            <view class="rank-item__body">
+              <view class="rank-item__code">{{productsById[productId].code}}</view>
+              <view class="rank-item__name">{{productsById[productId].title}}</view>
+              <view class="rank-item__desc">{{productsById[productId].specs}}</view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

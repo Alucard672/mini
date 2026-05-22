@@ -1,0 +1,73 @@
+Using /hyperframes, create a 30-second 16:9 product promo video for “柏艺纺织小程序”.
+
+Context to ground the video:
+- This project is a textile product mini program plus admin web.
+- Homepage includes banners, category entry, and new products.
+- Users can search by product code, name, color family, and category.
+- Category page supports fast category switching with linked product lists.
+- Ranking page highlights featured products.
+- Product detail page includes gallery, structured size chart, test report, and download-all-images action.
+- Color card page supports searching color cards by product code.
+- Admin web manages products, homepage, ranking, company intro, structured size chart, and test report assets.
+
+Video goal:
+- Explain in 30 seconds that this system helps textile teams present products better, search styles faster, and manage product assets more efficiently.
+
+Creative direction:
+- Style: premium, clean, modern, textile-industry professional
+- Mood: elegant and confident, not flashy
+- Visual language: soft warm beige-white background, charcoal text, subtle gold accents, fabric texture overlays, floating phone and desktop UI mockups
+- Motion: smooth, medium-speed, professional easing
+- Captions: corporate clean sans-serif, fade + slide
+- Transitions: medium-energy blur crossfade + push slide
+- Music: light premium corporate ambient
+- Add subtle motion to cards and screenshots, not aggressive
+
+Scene plan:
+1. 0-4s
+   - Opening title over elegant textile texture
+   - Headline: “柏艺纺织小程序”
+   - Subheadline: “让找款、选样、报单更高效”
+
+2. 4-9s
+   - Show homepage UI and search interaction
+   - Highlight banners, category entry, new products
+   - Show search typing and result cards
+   - On-screen text: “首页聚合新品与分类” / “支持款号、名称、色系、类别搜索”
+
+3. 9-14s
+   - Show category switching and featured ranking
+   - Emphasize product discovery speed
+   - On-screen text: “分类切换更清晰” / “主推产品展示更聚焦”
+
+4. 14-21s
+   - Show product detail page
+   - Emphasize image gallery, structured size chart, test report, download all images
+   - On-screen text: “产品图、尺寸表、检测报告统一展示” / “支持一键下载全部产品图”
+
+5. 21-25s
+   - Show color card search by product code
+   - On-screen text: “按款号查色卡” / “提升选样与报单效率”
+
+6. 25-30s
+   - Show admin web dashboard with modules:
+     product management, homepage, ranking, company intro, structured size chart, test report
+   - Ending brand line: “前台展示更专业，后台维护更省心”
+   - Final title: “柏艺纺织小程序”
+   - CTA: “欢迎体验柏艺纺织小程序”
+
+Chinese voiceover script:
+“柏艺纺织，把产品展示、选样沟通和资料管理，放进一个更高效的小程序里。
+从首页进入，新品、分类一目了然，还能直接按款号、名称、色系和类别快速搜索。
+分类页帮助客户快速锁定方向，主推榜单则把重点产品集中呈现，让推荐更有重点。
+每个商品都能完整展示产品图片、结构化尺寸表和检测报告，还支持一键下载全部产品图，方便转发与留存。
+业务人员还能按款号快速查询色卡，让客户选样和报单流程更顺畅。
+前台展示更专业，后台维护更省心。柏艺纺织，让产品资料管理和客户沟通更进一步。” 
+
+Execution notes:
+- Build as a polished business promo, not a social meme video.
+- Use Chinese typography that remains clean and legible.
+- Keep screen text concise; let the voiceover carry the explanation.
+- Use phone mockups for mini-program scenes and desktop/browser mockups for admin web scenes.
+- Add subtle animated highlights around search, size chart, test report, and admin modules.
+- End with a premium fade-out.

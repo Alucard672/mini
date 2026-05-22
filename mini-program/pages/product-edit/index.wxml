@@ -1,0 +1,115 @@
+<view class="edit-page">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">← 返回</view>
+    <view class="header-title">{{_editingId ? '编辑产品' : '新增产品'}}</view>
+    <view style="width:100rpx;"></view>
+  </view>
+
+  <view class="form">
+    <view class="field">
+      <view class="label">款号 <text class="required">*</text></view>
+      <input class="input" placeholder="例如 P24020" value="{{form.code}}" data-field="code" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">产品名称 <text class="required">*</text></view>
+      <input class="input" placeholder="请输入产品名称" value="{{form.title}}" data-field="title" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">规格说明</view>
+      <input class="input" placeholder="例如：32支 / 柔感拉毛" value="{{form.specs}}" data-field="specs" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">颜色（逗号分隔）</view>
+      <input class="input" placeholder="奶白,燕麦,雾灰" value="{{form.colors}}" data-field="colors" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">关键词（逗号分隔）</view>
+      <input class="input" placeholder="韩系,上衣,早秋" value="{{form.keywords}}" data-field="keywords" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">分类</view>
+      <view class="tag-select">
+        <view
+          wx:for="{{categories}}"
+          wx:key="id"
+          class="tag-chip {{catSelected[item.id] ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onSelectCategory"
+        >{{item.name}}</view>
+        <view class="tag-chip tag-chip--add" bindtap="addNewCategory">+ 新分类</view>
+        <view wx:if="{{!categories.length}}" class="desc">暂无分类</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">可见性</view>
+      <view class="switch-row">
+        <text style="color:{{form.isPublic ? '#2e7d32' : '#ef6c00'}}">{{form.isPublic ? '公开（所有人可见）' : '私有（仅授权访客可见）'}}</text>
+        <switch checked="{{form.isPublic}}" bindchange="onTogglePublic" color="#b07243" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">尺寸表 <text class="hint" style="margin-left:12rpx;">（结构沿用 Web 后台模板，此处只填值）</text></view>
+      <scroll-view wx:if="{{sizeChart.sizes.length && sizeChart.rows.length}}" scroll-x class="size-scroll">
+        <view class="size-table">
+          <view class="size-row size-row--head">
+            <view class="size-cell size-cell--fixed">部位</view>
+            <view class="size-cell size-cell--fixed">测量方式</view>
+            <view wx:for="{{sizeChart.sizes}}" wx:for-item="s" wx:key="*this" class="size-cell size-cell--size">{{s}}</view>
+          </view>
+          <view wx:for="{{sizeChart.rows}}" wx:key="index" class="size-row">
+            <view class="size-cell size-cell--fixed">{{item.part}}</view>
+            <view class="size-cell size-cell--fixed">{{item.method}}</view>
+            <view wx:for="{{sizeChart.sizes}}" wx:for-item="s" wx:for-index="si" wx:key="*this" class="size-cell size-cell--size">
+              <input placeholder="-" value="{{item.values[s]}}" data-row="{{index}}" data-size="{{s}}" bindinput="onSizeCellInput" />
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view wx:else class="hint">暂无尺寸表模板，请先在 Web 后台为某个产品维护一次尺寸表</view>
+    </view>
+
+    <view class="field">
+      <view class="label label-row">
+        <text>产品图片（{{form.images.length}}张）</text>
+        <view class="link-btn" bindtap="openSortPage">排序</view>
+      </view>
+      <view class="hint">{{swapSrc >= 0 ? '已选中第 ' + (swapSrc + 1) + ' 张，点另一张即可交换位置' : '点击两张图片交换顺序，或点"排序"进入拖动页面'}}</view>
+      <view class="image-grid">
+        <view
+          wx:for="{{form.images}}"
+          wx:key="*this"
+          class="image-item {{swapSrc === index ? 'selected' : ''}}"
+          data-index="{{index}}"
+          bindtap="onImageTap"
+        >
+          <image src="{{item}}" mode="aspectFill" class="thumb" />
+          <view class="image-order">{{index + 1}}</view>
+          <view class="image-del" catchtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="image-add" bindtap="pickImages">+ 上传</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">检测报告图片（{{form.testReportImages.length}}张）</view>
+      <view class="image-grid">
+        <view wx:for="{{form.testReportImages}}" wx:key="*this" class="image-item">
+          <image src="{{item}}" mode="aspectFill" class="thumb" />
+          <view class="image-del" catchtap="removeReportImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="image-add" bindtap="pickReportImages">+ 上传</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="save-btn" bindtap="save" loading="{{saving}}" disabled="{{saving}}">保存</button>
+  </view>
+</view>

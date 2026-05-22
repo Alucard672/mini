@@ -1,0 +1,109 @@
+<view class="quote-page">
+  <view class="qe-header">
+    <view class="back-btn" bindtap="goBack">← 返回</view>
+    <view class="header-title">{{id ? '编辑报价单' : '新增报价单'}}</view>
+    <view style="width:100rpx;"></view>
+  </view>
+
+  <!-- 款号 / 款式 手动填写 -->
+  <view class="section">
+    <view class="section-title">款号 / 款式</view>
+    <input class="cat-input" placeholder="请输入款号（如 S1SUN-1）" value="{{productCode}}" bindinput="onProductCodeInput" />
+    <input class="cat-input" style="margin-top:12rpx;" placeholder="款式名称（如 山羊绒拉绒 V领套头）" value="{{productTitle}}" bindinput="onProductTitleInput" />
+  </view>
+
+  <!-- 毛纱 -->
+  <view class="section">
+    <view class="section-title">毛纱</view>
+    <view class="row3">
+      <input class="ipt" type="digit" placeholder="克重 kg" value="{{yarn.weight}}" data-field="weight" bindinput="onYarnInput" />
+      <view class="row-x">×</view>
+      <input class="ipt" type="digit" placeholder="单价 ¥/kg" value="{{yarn.price}}" data-field="price" bindinput="onYarnInput" />
+    </view>
+    <view class="row3" style="margin-top:12rpx;">
+      <input class="ipt" type="digit" placeholder="损耗 %（可选）" value="{{yarn.loss}}" data-field="loss" bindinput="onYarnInput" />
+      <view class="row-x">=</view>
+      <view class="amount">¥{{yarnAmount}}</view>
+    </view>
+  </view>
+
+  <!-- 洗水 -->
+  <view class="section">
+    <view class="section-title">洗水（按克重计费）</view>
+    <view class="row3">
+      <input class="ipt" type="digit" placeholder="克重 kg" value="{{washing.weight}}" data-field="weight" bindinput="onWashingInput" />
+      <view class="row-x">×</view>
+      <input class="ipt" type="digit" placeholder="单价 ¥/kg" value="{{washing.price}}" data-field="price" bindinput="onWashingInput" />
+      <view class="row-x">=</view>
+      <view class="amount">¥{{washingAmount}}</view>
+    </view>
+  </view>
+
+  <!-- 辅料 -->
+  <view class="section">
+    <view class="section-title-row">
+      <view class="section-title">辅料</view>
+      <view class="add-line" bindtap="addAccessory">+ 添加</view>
+    </view>
+    <view wx:for="{{accessories}}" wx:key="index" class="line-row">
+      <input class="ipt-name" placeholder="名称" value="{{item.name}}" data-index="{{index}}" data-field="name" bindinput="onAccessoryInput" />
+      <input class="ipt-sm" type="digit" placeholder="单价" value="{{item.price}}" data-index="{{index}}" data-field="price" bindinput="onAccessoryInput" />
+      <view class="row-x">×</view>
+      <input class="ipt-sm" type="digit" placeholder="数量" value="{{item.qty}}" data-index="{{index}}" data-field="qty" bindinput="onAccessoryInput" />
+      <view class="del" data-index="{{index}}" bindtap="removeAccessory">×</view>
+    </view>
+    <view class="sub-total">辅料合计：¥{{accessoriesTotal}}</view>
+  </view>
+
+  <!-- 工序 -->
+  <view class="section">
+    <view class="section-title-row">
+      <view class="section-title">工序</view>
+      <view class="add-line" bindtap="addProcess">+ 添加</view>
+    </view>
+    <view wx:for="{{processes}}" wx:key="index" class="line-row">
+      <input class="ipt-name" placeholder="工序名（如 钉扣）" value="{{item.name}}" data-index="{{index}}" data-field="name" bindinput="onProcessInput" />
+      <input class="ipt-sm" type="digit" placeholder="¥" value="{{item.price}}" data-index="{{index}}" data-field="price" bindinput="onProcessInput" />
+      <view class="del" data-index="{{index}}" bindtap="removeProcess">×</view>
+    </view>
+    <view class="sub-total">工序合计：¥{{processesTotal}}</view>
+  </view>
+
+  <!-- 成本汇总 -->
+  <view class="section cost-card">
+    <view class="cost-row sub"><text>面辅料合计</text><text>¥{{materialsTotal}}</text></view>
+    <view class="cost-row sub"><text>加工费合计</text><text>¥{{processesTotal}}</text></view>
+    <view class="cost-row"><text>成本合计</text><text class="cost-num">¥{{cost}}</text></view>
+    <view class="cost-row">
+      <text>报价</text>
+      <input class="ipt-quote" type="digit" placeholder="¥ 报价金额" value="{{quotePrice}}" bindinput="onQuoteInput" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">备注（可选）</view>
+    <textarea class="text-area" placeholder="备注信息" value="{{remark}}" bindinput="onRemarkInput" auto-height />
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="footer-bar">
+    <view class="btn btn-secondary {{saving ? 'disabled' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+    <view class="btn btn-primary" bindtap="generateImage">生成报价单</view>
+  </view>
+
+  <!-- 预览/分享 -->
+  <view wx:if="{{showPreview}}" class="mask dark" bindtap="closePreview"></view>
+  <view wx:if="{{showPreview}}" class="preview-sheet">
+    <scroll-view scroll-y class="preview-scroll" enhanced show-scrollbar="{{false}}">
+      <image class="preview-img" src="{{previewImage}}" mode="widthFix" show-menu-by-longpress />
+    </scroll-view>
+    <view class="preview-actions">
+      <view class="btn btn-secondary" bindtap="saveImage">保存到相册</view>
+      <view class="btn btn-primary" bindtap="shareImage">分享</view>
+    </view>
+    <view class="preview-tip" bindtap="closePreview">点击空白处关闭 · 长按图片也可保存或分享</view>
+  </view>
+
+  <!-- 离屏 canvas -->
+  <canvas type="2d" id="quote-canvas" class="off-canvas"></canvas>
+</view>

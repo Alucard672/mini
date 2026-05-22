@@ -1,0 +1,41 @@
+<view class="doc-page">
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <scroll-view wx:elif="{{tableRows.length || files.length}}" scroll-y class="doc-scroll">
+    <view wx:if="{{isSizeTable && tableRows.length}}" class="table-card">
+      <view class="table-card__header">
+        <view class="table-card__title">成衣尺寸表</view>
+        <view class="copy-btn" bindtap="copyTable">复制全表</view>
+      </view>
+      <scroll-view scroll-x class="table-wrap">
+        <view class="size-table">
+          <view class="size-table__row size-table__row--head">
+            <block wx:for="{{tableHeaders}}" wx:key="*this">
+              <view class="size-table__cell size-table__cell--head">{{item}}</view>
+            </block>
+          </view>
+          <block wx:for="{{tableRows}}" wx:key="index">
+            <view class="size-table__row">
+              <view class="size-table__cell size-table__cell--strong">{{item.part}}</view>
+              <view class="size-table__cell">{{item.method}}</view>
+              <block wx:for="{{item.cells}}" wx:key="index">
+                <view class="size-table__cell">{{item}}</view>
+              </block>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view wx:if="{{files.length}}" class="doc-section">
+      <view wx:if="{{isSizeTable && tableRows.length}}" class="doc-section__title">补充图片</view>
+      <block wx:for="{{files}}" wx:key="*this">
+        <image class="doc-img" src="{{item}}" mode="widthFix" data-index="{{index}}" bindtap="previewImg" />
+      </block>
+    </view>
+  </scroll-view>
+
+  <view wx:elif="{{!loading}}" class="empty">暂无内容</view>
+
+</view>

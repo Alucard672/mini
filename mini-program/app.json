@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/category/index",
+    "pages/ranking/index",
+    "pages/color-card/index",
+    "pages/about/index",
+    "pages/admin-entry/index",
+    "pages/manage/index",
+    "pages/product-edit/index",
+    "pages/image-sort/index",
+    "pages/product-detail/index",
+    "pages/product-doc/index",
+    "pages/quote-edit/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "柏艺纺织",
+    "navigationBarBackgroundColor": "#f6f0eb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f5f2",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#7f766e",
+    "selectedColor": "#aa6f43",
+    "backgroundColor": "#fffaf6",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/category/index",
+        "text": "分类",
+        "iconPath": "images/tab/category.png",
+        "selectedIconPath": "images/tab/category-active.png"
+      },
+      {
+        "pagePath": "pages/ranking/index",
+        "text": "榜单",
+        "iconPath": "images/tab/ranking.png",
+        "selectedIconPath": "images/tab/ranking-active.png"
+      },
+      {
+        "pagePath": "pages/about/index",
+        "text": "关于",
+        "iconPath": "images/tab/about.png",
+        "selectedIconPath": "images/tab/about-active.png"
+      },
+      {
+        "pagePath": "pages/admin-entry/index",
+        "text": "报价",
+        "iconPath": "images/tab/about.png",
+        "selectedIconPath": "images/tab/about-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

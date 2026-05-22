@@ -1,0 +1,12 @@
+{
+  "name": "baoyi-promo-hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.4.42 preview",
+    "check": "npx --yes hyperframes@0.4.42 lint . --verbose && npx --yes hyperframes@0.4.42 inspect .",
+    "render:source": "PATH=./bin:$PATH npx --yes hyperframes@0.4.42 render . --quality high --video-bitrate 8M -o ./renders/baoyi-promo.mp4",
+    "render": "npm run render:source && bin/ffmpeg -y -i renders/baoyi-promo.mp4 -c:v libx264 -preset medium -b:v 6M -minrate 6M -maxrate 6M -bufsize 12M -x264-params 'nal-hrd=cbr:filler=1' -pix_fmt yuv420p -an renders/baoyi-promo-delivery.mp4"
+  },
+  "devDependencies": {}
+}

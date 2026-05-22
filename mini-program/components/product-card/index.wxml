@@ -1,0 +1,30 @@
+<wxs module="util">
+var joinArr = function(arr, sep) {
+  if (!arr || !arr.length) return '';
+  var result = '';
+  for (var i = 0; i < arr.length; i++) {
+    if (i > 0) result += sep;
+    result += arr[i];
+  }
+  return result;
+};
+module.exports = { joinArr: joinArr };
+</wxs>
+
+<view class="card" bindtap="goDetail">
+  <view class="card__image-wrap">
+    <image class="card__image" src="{{product.image}}" mode="aspectFill"></image>
+    <view class="card__overlay-top">
+      <text class="card__code-overlay">{{product.code}}</text>
+      <text class="card__title-overlay">{{product.title}}</text>
+    </view>
+  </view>
+  <view class="card__body">
+    <view class="card__spec" wx:if="{{product.specs}}">{{product.specs}}</view>
+    <view class="card__tags">
+      <block wx:for="{{product.keywords}}" wx:key="*this">
+        <text class="card__tag">{{item}}</text>
+      </block>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+{
+  "name": "site_meta",
+  "title": "站点配置",
+  "description": "首页、关于我们、榜单等站点元数据",
+  "dbInstanceType": "FLEXDB",
+  "schema": {
+    "x-kind": "tcb",
+    "x-relatedType": "create",
+    "x-defaultMethods": [
+      "wedaCreate",
+      "wedaDelete",
+      "wedaUpdate",
+      "wedaGetItem",
+      "wedaGetList",
+      "wedaGetRecords"
+    ],
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string"
+      },
+      "banners": {
+        "type": "array"
+      },
+      "featuredCategories": {
+        "type": "array"
+      },
+      "newProducts": {
+        "type": "array"
+      },
+      "list": {
+        "type": "array"
+      },
+      "companyName": {
+        "type": "string"
+      },
+      "intro": {
+        "type": "string"
+      },
+      "values": {
+        "type": "array"
+      },
+      "contact": {
+        "type": "object"
+      },
+      "updatedAt": {
+        "type": "number"
+      }
+    }
+  }
+}

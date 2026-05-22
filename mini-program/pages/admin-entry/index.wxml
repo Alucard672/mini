@@ -1,0 +1,31 @@
+<view class="page-shell">
+  <!-- 进入维护 -->
+  <view class="panel">
+    <view class="value-item entry-btn" bindtap="goManage">
+      进入维护后台
+    </view>
+  </view>
+
+  <!-- 核价报价单 -->
+  <view class="panel" wx:if="{{role === 'owner'}}">
+    <view class="section-title-row">
+      <text class="section-title__main">核价报价单</text>
+      <view class="add-btn-sm" bindtap="addQuote">+ 新增报价</view>
+    </view>
+    <view class="desc" wx:if="{{!quotes.length}}">暂无报价单</view>
+    <view wx:for="{{quotes}}" wx:key="_id" class="quote-card">
+      <view class="quote-main" data-id="{{item._id}}" bindtap="editQuote">
+        <view class="quote-title">{{item.productCode}} · {{item.productTitle}}</view>
+        <view class="quote-meta">
+          <text class="tag tag-approved">报价 ¥{{item.quotePrice || 0}}</text>
+          <text class="tag tag-pending">成本 ¥{{item.cost || 0}}</text>
+          <text class="quote-date">{{item.updatedDateStr || ''}}</text>
+        </view>
+      </view>
+      <view class="quote-actions">
+        <view class="action-btn approve" catchtap="shareQuote" data-id="{{item._id}}">分享</view>
+        <view class="action-btn reject" catchtap="deleteQuote" data-id="{{item._id}}">删除</view>
+      </view>
+    </view>
+  </view>
+</view>

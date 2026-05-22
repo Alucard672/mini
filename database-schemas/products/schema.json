@@ -1,0 +1,57 @@
+{
+  "name": "products",
+  "title": "产品",
+  "description": "纺织产品资料",
+  "dbInstanceType": "FLEXDB",
+  "schema": {
+    "x-kind": "tcb",
+    "x-relatedType": "create",
+    "x-defaultMethods": [
+      "wedaCreate",
+      "wedaDelete",
+      "wedaUpdate",
+      "wedaGetItem",
+      "wedaGetList",
+      "wedaGetRecords"
+    ],
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "code": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "categoryIds": {
+        "type": "array"
+      },
+      "suggestedCategoryIds": {
+        "type": "array"
+      },
+      "keywords": {
+        "type": "array"
+      },
+      "image": {
+        "type": "string"
+      },
+      "colors": {
+        "type": "array"
+      },
+      "specs": {
+        "type": "string"
+      },
+      "createdAt": {
+        "type": "number"
+      },
+      "updatedAt": {
+        "type": "number"
+      }
+    }
+  }
+}

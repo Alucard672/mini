@@ -1,0 +1,23 @@
+<view class="page-shell">
+  <view class="search-bar">
+    <input class="search-bar__input" placeholder="输入款号查色卡，例如 P24001" value="{{keyword}}" bindinput="onInput" confirm-type="search" bindconfirm="onSearch" />
+    <view class="search-bar__button" bindtap="onSearch">搜索</view>
+  </view>
+
+  <block wx:for="{{list}}" wx:key="id">
+    <view class="color-card">
+      <view class="color-card__header">
+        <view>
+          <view class="color-card__code">{{item.code}}</view>
+          <view class="color-card__name">{{item.name}}</view>
+        </view>
+        <view class="color-card__action">报单</view>
+      </view>
+      <view class="color-chip-list">
+        <block wx:for="{{item.shades}}" wx:key="*this">
+          <view class="color-chip">{{item}}</view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

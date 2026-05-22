@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local/editor files
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.local
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local assistant/tooling state
+.claude/
+
+# Temporary/runtime files
+tmp/
+var/
+
+# Generated media artifacts
+renders/
+snapshots/
+
+# Local tool binaries
+**/bin/ffmpeg

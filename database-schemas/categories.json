@@ -1,0 +1,30 @@
+{
+  "name": "categories",
+  "title": "分类",
+  "description": "毛纱品类与企划分类",
+  "dbInstanceType": "FLEXDB",
+  "schema": {
+    "x-kind": "tcb",
+    "x-relatedType": "create",
+    "x-defaultMethods": [
+      "wedaCreate",
+      "wedaDelete",
+      "wedaUpdate",
+      "wedaGetItem",
+      "wedaGetList",
+      "wedaGetRecords"
+    ],
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    }
+  }
+}

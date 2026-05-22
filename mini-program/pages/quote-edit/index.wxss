@@ -1,0 +1,170 @@
+.quote-page {
+  min-height: 100vh;
+  background: #f8f5f2;
+  padding-bottom: 200rpx;
+}
+
+.qe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  background: #fffaf6;
+  border-bottom: 1rpx solid #f0e8e0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.back-btn { color: #b07243; font-size: 28rpx; width: 100rpx; }
+.header-title { font-size: 32rpx; font-weight: 600; color: #333; }
+
+.section {
+  background: #fff;
+  margin: 16rpx 24rpx;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.04);
+}
+.section-title { font-size: 28rpx; color: #333; font-weight: 600; margin-bottom: 14rpx; }
+.section-title-row {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 14rpx;
+}
+.add-line {
+  font-size: 24rpx; color: #b07243;
+  border: 1rpx solid #b07243; border-radius: 6rpx;
+  padding: 6rpx 16rpx;
+}
+
+/* 款号/款式 输入 */
+.cat-input {
+  width: 100%;
+  background: #f8f5f2;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  line-height: 72rpx;
+  min-height: 72rpx;
+  box-sizing: border-box;
+}
+
+/* 行 */
+.row3 { display: flex; align-items: center; gap: 8rpx; flex-wrap: wrap; }
+.row-x { color: #999; font-size: 26rpx; padding: 0 4rpx; }
+.ipt {
+  flex: 1; min-width: 140rpx;
+  background: #f8f5f2; border-radius: 8rpx;
+  padding: 0 16rpx; font-size: 26rpx;
+  line-height: 64rpx; min-height: 64rpx;
+  box-sizing: border-box;
+}
+.amount {
+  min-width: 130rpx; text-align: right;
+  font-size: 28rpx; color: #b07243; font-weight: 600;
+}
+
+.line-row {
+  display: flex; align-items: center; gap: 8rpx; margin-bottom: 12rpx;
+}
+.ipt-name {
+  flex: 1.2;
+  background: #f8f5f2; border-radius: 8rpx;
+  padding: 0 14rpx; font-size: 26rpx;
+  line-height: 60rpx; min-height: 60rpx;
+  box-sizing: border-box;
+}
+.ipt-sm {
+  flex: 1;
+  background: #f8f5f2; border-radius: 8rpx;
+  padding: 0 14rpx; font-size: 26rpx;
+  line-height: 60rpx; min-height: 60rpx;
+  box-sizing: border-box;
+}
+.del {
+  width: 50rpx; height: 50rpx; line-height: 50rpx; text-align: center;
+  color: #d32f2f; font-size: 32rpx;
+}
+.sub-total {
+  text-align: right; color: #666; font-size: 24rpx; margin-top: 8rpx;
+}
+
+.cost-card {
+  background: linear-gradient(135deg, #fff7ed, #fffaf6);
+  border: 1rpx solid #f0e0c8;
+}
+.cost-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12rpx 0;
+  font-size: 30rpx;
+  color: #333;
+}
+.cost-row + .cost-row { border-top: 1rpx solid #f0e0c8; }
+.cost-row.sub { font-size: 26rpx; color: #7a6655; padding: 8rpx 0; }
+.cost-num { color: #b07243; font-weight: 700; font-size: 34rpx; }
+.ipt-quote {
+  width: 240rpx; text-align: right;
+  background: #fff; border: 1rpx solid #b07243;
+  border-radius: 8rpx;
+  padding: 0 14rpx; font-size: 30rpx; color: #b07243; font-weight: 700;
+  line-height: 64rpx; min-height: 64rpx;
+  box-sizing: border-box;
+}
+
+.text-area {
+  width: 100%; min-height: 120rpx;
+  background: #f8f5f2; border-radius: 8rpx;
+  padding: 16rpx; font-size: 26rpx; box-sizing: border-box;
+}
+
+.footer-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; gap: 16rpx; padding: 20rpx 24rpx;
+  background: #fffaf6; border-top: 1rpx solid #f0e8e0;
+  z-index: 4;
+}
+.btn {
+  flex: 1; padding: 22rpx 0; text-align: center;
+  border-radius: 12rpx; font-size: 30rpx; font-weight: 600;
+}
+.btn-primary { background: #b07243; color: #fff; }
+.btn-secondary { background: #fff; color: #b07243; border: 1rpx solid #b07243; }
+.btn.disabled { opacity: 0.6; }
+
+/* 弹层 */
+.mask {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4); z-index: 100;
+}
+.mask.dark { background: rgba(0,0,0,0.7); }
+/* 预览 */
+.preview-sheet {
+  position: fixed; inset: 0;
+  z-index: 102; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60rpx 40rpx 40rpx;
+  box-sizing: border-box;
+}
+.preview-scroll {
+  width: 86vw;
+  max-height: 70vh;
+  background: transparent;
+}
+.preview-img {
+  width: 100%;
+  display: block;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.4);
+}
+.preview-actions {
+  display: flex; gap: 20rpx; margin-top: 30rpx; width: 86vw;
+}
+.preview-tip { color: #ddd; font-size: 22rpx; margin-top: 16rpx; text-align: center; }
+
+/* 离屏 canvas（用于生成报价单图片）— 用 transform 移出屏幕，
+   opacity / visibility / overflow:hidden 在部分机型对原生 canvas 无效 */
+.off-canvas {
+  position: fixed;
+  left: 0; top: 0;
+  width: 750rpx; height: 1380rpx;
+  transform: translateX(-200%);
+  pointer-events: none;
+}
